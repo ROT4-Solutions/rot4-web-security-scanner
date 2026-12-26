@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rot4-web-security-scanner"
-version = "1.1.0"
+version = "1.2.0"
 description = "Bounded read-only web security configuration review"
 requires-python = ">=3.11"
 license = {file = "LICENSE"}
