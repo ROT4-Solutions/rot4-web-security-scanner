@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rot4-web-security-scanner"
+version = "1.0.0"
+description = "Bounded read-only web security configuration review"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+authors = [{name = "ROT4 Advanced Technology Solutions"}]
+dependencies = []
+readme = "README.md"
+
+[project.scripts]
+rot4-webscan = "rot4_webscan.__main__:main"
+
+[tool.setuptools]
+packages = ["rot4_webscan"]
