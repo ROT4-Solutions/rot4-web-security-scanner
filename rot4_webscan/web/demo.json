@@ -1,0 +1,123 @@
+{
+  "scanner": "ROT4 Web Security Scanner",
+  "version": "1.1.0",
+  "generated_at": "2026-12-26T01:12:29.262017+00:00",
+  "mode": "synthetic-demo",
+  "requested_url": "https://example.test/",
+  "final_url": "https://example.test/",
+  "http_status": 200,
+  "redirects": [
+    {
+      "url": "https://example.test/",
+      "status": 200
+    }
+  ],
+  "completed": true,
+  "limitation": null,
+  "summary": {
+    "pass": 9,
+    "review": 0,
+    "info": 3,
+    "unknown": 0,
+    "not_applicable": 0
+  },
+  "findings": [
+    {
+      "id": "TLS",
+      "category": "Transport",
+      "title": "TLS certificate trust",
+      "status": "pass",
+      "evidence": "Certificate and hostname verified.",
+      "recommendation": "Keep certificate renewal and trust chain monitored."
+    },
+    {
+      "id": "TLS_EXPIRY",
+      "category": "Transport",
+      "title": "Certificate expiry",
+      "status": "pass",
+      "evidence": "62 full days remaining.",
+      "recommendation": "Automate renewal and monitor expiration."
+    },
+    {
+      "id": "TLS_VERSION",
+      "category": "Transport",
+      "title": "Negotiated protocol",
+      "status": "pass",
+      "evidence": "TLSv1.3",
+      "recommendation": "Prefer current TLS; one handshake does not enumerate enabled protocol versions."
+    },
+    {
+      "id": "HSTS",
+      "category": "Headers",
+      "title": "HTTP Strict Transport Security",
+      "status": "pass",
+      "evidence": "max-age=31536000 seconds.",
+      "recommendation": "Review HTTPS coverage before setting a durable HSTS policy; include subdomains only after validation."
+    },
+    {
+      "id": "NOSNIFF",
+      "category": "Headers",
+      "title": "MIME sniffing protection",
+      "status": "pass",
+      "evidence": "nosniff observed.",
+      "recommendation": "Set X-Content-Type-Options: nosniff with correct Content-Type."
+    },
+    {
+      "id": "CSP",
+      "category": "Headers",
+      "title": "Content Security Policy",
+      "status": "pass",
+      "evidence": "Enforced policy observed; restrictive behavior not proven.",
+      "recommendation": "Design and test a restrictive CSP using report-only rollout; review script sources and nonce/hash handling."
+    },
+    {
+      "id": "FRAME",
+      "category": "Headers",
+      "title": "Framing protection",
+      "status": "pass",
+      "evidence": "Restrictive framing directive observed.",
+      "recommendation": "Use CSP frame-ancestors with an appropriate allowlist; X-Frame-Options may provide legacy fallback."
+    },
+    {
+      "id": "REFERRER",
+      "category": "Headers",
+      "title": "Referrer policy",
+      "status": "pass",
+      "evidence": "Recognized privacy-oriented policy.",
+      "recommendation": "Choose an explicit referrer policy consistent with business requirements."
+    },
+    {
+      "id": "PERMISSIONS",
+      "category": "Headers",
+      "title": "Permissions Policy",
+      "status": "info",
+      "evidence": "Header not observed.",
+      "recommendation": "Review browser feature permissions; restrictions depend on the application."
+    },
+    {
+      "id": "COOKIE",
+      "category": "Cookies",
+      "title": "Set-Cookie attribute review",
+      "status": "pass",
+      "evidence": "1 cookie(s); missing Secure: 0; missing HttpOnly: 0; missing/unknown SameSite: 0; SameSite=None without Secure: 0; prefix issues: 0. Names and values omitted.",
+      "recommendation": "Review sensitive/session cookies for Secure and HttpOnly; select SameSite based on legitimate cross-site flows."
+    },
+    {
+      "id": "CORS",
+      "category": "Exposure",
+      "title": "Observed CORS policy",
+      "status": "info",
+      "evidence": "No CORS origin header in this request.",
+      "recommendation": "Review cross-origin data sensitivity and allowlists; this single response does not test origin reflection or prove exploitability."
+    },
+    {
+      "id": "DISCLOSURE",
+      "category": "Exposure",
+      "title": "Technology disclosure",
+      "status": "info",
+      "evidence": "Server or framework header present; value omitted.",
+      "recommendation": "Reduce unnecessary version disclosure; keep dependencies patched regardless."
+    }
+  ],
+  "scope": "Read-only GET response metadata and verified HTTPS handshake. No exploitation, credential use, response bodies, port scanning or full TLS enumeration."
+}

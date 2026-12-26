@@ -75,3 +75,12 @@ Tests exercise network boundaries, redirects, contextual checks, report escaping
 - [Python SSL documentation](https://docs.python.org/3/library/ssl.html)
 
 MIT License · [ROT4 Advanced Technology Solutions](https://rot4.com.eg)
+
+## Browser-based web application
+
+Run `python -m rot4_webscan.webserver` from the source directory, then open
+`http://127.0.0.1:8765` in a browser (Windows: `launch-web.cmd`).
+The live engine only listens on loopback, requires same-origin requests and explicit authorization.
+Do not expose this development server through a reverse proxy or public tunnel.
+The static web UI can be deployed as a public sample-only preview using the included GitHub Actions workflow. Enable GitHub Pages with the GitHub Actions source in repository settings.
+The static site cannot run live assessments; for that, use the local web engine.
