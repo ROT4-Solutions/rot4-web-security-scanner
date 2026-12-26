@@ -4,6 +4,16 @@
 
 [![Tests](https://github.com/ROT4-Solutions/rot4-web-security-scanner/actions/workflows/ci.yml/badge.svg)](https://github.com/ROT4-Solutions/rot4-web-security-scanner/actions/workflows/ci.yml)
 
+## Desktop interface
+
+Run the local desktop interface with Python 3.11+ and Tkinter (included with many Python desktop installations; on Linux install the OS Tk package if needed). No web server or third-party runtime dependencies.
+
+```bash
+python -m rot4_webscan.gui
+```
+
+Enter an authorized public URL, confirm permission, and select **Run audit**. The UI displays findings and allows exporting unique report folders. **Offline demo** uses synthetic data. On Windows, you may also double-click `launch-windows.cmd` if the Python launcher is installed. On headless machines use the CLI instead.
+
 ## Quick start
 
 Requires Python 3.11+; Windows, Linux or macOS. No third-party runtime dependencies.

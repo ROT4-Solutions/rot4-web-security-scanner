@@ -6,6 +6,7 @@ import socket
 import ssl
 import threading
 from urllib.parse import urljoin
+from . import __version__
 from .target import Target, ScanError, parse_target, resolve_public
 
 @dataclass
@@ -58,7 +59,7 @@ def fetch(target: Target, timeout: float = 8) -> Response:
         deadline.daemon = True
         deadline.start()
         connection.request("GET", target.path, headers={
-            "User-Agent": "ROT4-WebSecurityScanner/1.0",
+            "User-Agent": f"ROT4-WebSecurityScanner/{__version__}",
             "Accept": "text/html,application/xhtml+xml,application/json;q=0.8,*/*;q=0.1",
             "Accept-Encoding": "identity", "Connection": "close"
         })
